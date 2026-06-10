@@ -1,0 +1,89 @@
+[2026-06-02 15:02:05] Server started on 0.0.0.0:8888
+[2026-06-02 15:02:28] Total file size: 206 bytes
+[2026-06-02 15:02:28] Lmin=50, Lmax=100, seed=42
+[2026-06-02 15:02:28] Split into 3 blocks: [90, 57, 59]
+[2026-06-02 15:02:28] Connected to 127.0.0.1:8888
+[2026-06-02 15:02:28] New connection from ('127.0.0.1', 64010)
+[2026-06-02 15:02:28] SEND [Initialization] N=3
+[2026-06-02 15:02:28] RECV [Initialization] N=3
+[2026-06-02 15:02:28] Client ('127.0.0.1', 64010) requests 3 blocks to reverse
+[2026-06-02 15:02:28] RECV [Agree]
+[2026-06-02 15:02:28] Sent AGREE to ('127.0.0.1', 64010)
+[2026-06-02 15:02:28] SEND [reverseRequest] length=90
+[2026-06-02 15:02:28] RECV [reverseRequest] length=90
+[2026-06-02 15:02:28] Block 1: 'Hello world this is a test file for TCP socket programming.
+It should contain multiple li' -> 'il elpitlum niatnoc dluohs tI
+.gnimmargorp tekcos PCT rof elif tset a si siht dlrow olleH'
+[2026-06-02 15:02:28] RECV [reverseAnswer] length=90
+[2026-06-02 15:02:28] RECV [reverseRequest] length=57
+[2026-06-02 15:02:28] Block 2: 'nes and different words.
+We will reverse this text block' -> 'kcolb txet siht esrever lliw eW
+.sdrow tnereffid dna sen'
+[2026-06-02 15:02:28] RECV [reverseAnswer] length=57
+[2026-06-02 15:02:28] RECV [reverseRequest] length=59
+[2026-06-02 15:02:28] Block 3: ' by block.
+This is the third line to make the file larger.' -> '.regral elif eht ekam ot enil driht eht si sihT
+.kcolb yb '
+[2026-06-02 15:02:28] RECV [reverseAnswer] length=59
+[2026-06-02 15:02:28] Client ('127.0.0.1', 64010) completed
+[2026-06-02 15:02:28] Complete! Output saved to reversed_output.txt
+[2026-06-10 19:55:39] Server started on 0.0.0.0:8888
+[2026-06-10 19:55:53] Total file size: 206 bytes
+[2026-06-10 19:55:53] Lmin=50, Lmax=100, seed=42
+[2026-06-10 19:55:53] Split into 3 blocks: [90, 57, 59]
+[2026-06-10 19:55:53] Connected to 127.0.0.1:8888
+[2026-06-10 19:55:53] New connection from ('127.0.0.1', 51321)
+[2026-06-10 19:55:53] SEND [Initialization] N=3
+[2026-06-10 19:55:53] RECV [Initialization] N=3
+[2026-06-10 19:55:53] Client ('127.0.0.1', 51321) requests 3 blocks to reverse
+[2026-06-10 19:55:53] SEND [Agree]
+[2026-06-10 19:55:53] RECV [Agree]
+[2026-06-10 19:55:53] Sent AGREE to ('127.0.0.1', 51321)
+[2026-06-10 19:55:53] SEND [reverseRequest] length=90
+[2026-06-10 19:55:53] RECV [reverseRequest] length=90
+[2026-06-10 19:55:53] Block 1: 'Hello world this is a test file for TCP socket programming.
+It should contain multiple li' -> 'il elpitlum niatnoc dluohs tI
+.gnimmargorp tekcos PCT rof elif tset a si siht dlrow olleH'
+[2026-06-10 19:55:53] RECV [reverseAnswer] length=90
+[2026-06-10 19:55:53] SEND [reverseRequest] length=57
+[2026-06-10 19:55:53] Block 2: 'nes and different words.
+We will reverse this text block' -> 'kcolb txet siht esrever lliw eW
+.sdrow tnereffid dna sen'
+[2026-06-10 19:55:53] RECV [reverseAnswer] length=57
+[2026-06-10 19:55:53] SEND [reverseRequest] length=59
+[2026-06-10 19:55:53] Block 3: ' by block.
+This is the third line to make the file larger.' -> '.regral elif eht ekam ot enil driht eht si sihT
+.kcolb yb '
+[2026-06-10 19:55:53] SEND [reverseAnswer] length=59
+[2026-06-10 19:55:53] Client ('127.0.0.1', 51321) completed
+[2026-06-10 19:55:53] Complete! Output saved to reversed_output.txt
+[2026-06-10 20:05:37] Server started on 0.0.0.0:8888
+[2026-06-10 20:05:58] Total file size: 206 bytes
+[2026-06-10 20:05:58] Lmin=50, Lmax=100, seed=42
+[2026-06-10 20:05:58] Split into 3 blocks: [90, 57, 59]
+[2026-06-10 20:05:58] Connected to 127.0.0.1:8888
+[2026-06-10 20:05:58] New connection from ('127.0.0.1', 53367)
+[2026-06-10 20:05:58] SEND [Initialization] N=3
+[2026-06-10 20:05:58] RECV [Initialization] N=3
+[2026-06-10 20:05:58] Client ('127.0.0.1', 53367) requests 3 blocks to reverse
+[2026-06-10 20:05:58] SEND [Agree]
+[2026-06-10 20:05:58] RECV [Agree]
+[2026-06-10 20:05:58] Sent AGREE to ('127.0.0.1', 53367)
+[2026-06-10 20:05:58] RECV [reverseRequest] length=90
+[2026-06-10 20:05:58] SEND [reverseRequest] length=90
+[2026-06-10 20:05:58] Block 1: 'Hello world this is a test file for TCP socket programming.
+It should contain multiple li' -> 'il elpitlum niatnoc dluohs tI
+.gnimmargorp tekcos PCT rof elif tset a si siht dlrow olleH'
+[2026-06-10 20:05:58] RECV [reverseAnswer] length=90
+[2026-06-10 20:05:58] SEND [reverseRequest] length=57
+[2026-06-10 20:05:58] Block 2: 'nes and different words.
+We will reverse this text block' -> 'kcolb txet siht esrever lliw eW
+.sdrow tnereffid dna sen'
+[2026-06-10 20:05:58] RECV [reverseAnswer] length=57
+[2026-06-10 20:05:58] RECV [reverseRequest] length=59
+[2026-06-10 20:05:58] Block 3: ' by block.
+This is the third line to make the file larger.' -> '.regral elif eht ekam ot enil driht eht si sihT
+.kcolb yb '
+[2026-06-10 20:05:58] RECV [reverseAnswer] length=59
+[2026-06-10 20:05:58] Client ('127.0.0.1', 53367) completed
+[2026-06-10 20:05:58] Complete! Output saved to reversed_output.txt
