@@ -1,25 +1,304 @@
-[2026-06-11 15:31:27] UDP Server started on 0.0.0.0:8889
-[2026-06-11 15:31:27] StudentID: 21490, Loss Rate: 20%
-[2026-06-11 15:31:47] Generated 30 data segments
-[2026-06-11 15:35:48] Generated 30 data segments
-[2026-06-11 15:35:48] [SYN] Sent seq=1
-[2026-06-11 15:35:48] Invalid packet from ('127.0.0.1', 64966)
-[2026-06-11 15:35:48] [Handshake] Timeout!
-[2026-06-11 15:39:36] UDP Server started on 0.0.0.0:8889
-[2026-06-11 15:39:36] StudentID: 21490, Loss Rate: 20%
-[2026-06-11 15:39:54] Generated 30 data segments
-[2026-06-11 15:39:54] [SYN] Sent seq=1
-[2026-06-11 15:39:54] Invalid packet from ('127.0.0.1', 62632)
-[2026-06-11 15:39:54] [Handshake] Timeout!
-[2026-06-11 15:43:05] Server started on 0.0.0.0:8889
-[2026-06-11 15:49:34] UDP Server started on 0.0.0.0:8890
-[2026-06-11 15:49:34] StudentID: 21490, Loss Rate: 20%
-[2026-06-11 15:49:44] Generated 30 segments
-[2026-06-11 15:49:44] [SYN] sent
-[2026-06-11 15:49:44] Invalid packet from ('127.0.0.1', 60255)
-[2026-06-11 15:49:45] Handshake timeout
-[2026-06-11 15:52:43] Server started on 0.0.0.0:8890
-[2026-06-11 15:52:56] Generated 30 segments
-[2026-06-11 15:52:56] [SYN] sent
-[2026-06-11 15:52:56] Packet too short from ('127.0.0.1', 57755)
-[2026-06-11 15:52:57] Handshake timeout
+[2026-06-11 19:55:03] UDP Server started on port 8890
+[2026-06-11 19:55:03] StudentID: 21490, Data Loss Rate: 20%
+[2026-06-11 19:55:10] ==================================================
+[2026-06-11 19:55:10] UDP Reliable Client - Task2
+[2026-06-11 19:55:10] ==================================================
+[2026-06-11 19:55:10] Student ID: 21490
+[2026-06-11 19:55:10] Server: ('127.0.0.1', 8890)
+[2026-06-11 19:55:10] Total packets: 30
+[2026-06-11 19:55:10] ==================================================
+[2026-06-11 19:55:10] Generated 30 data packets
+[2026-06-11 19:55:10] [SYN] Sent
+[2026-06-11 19:55:10] [SYN] Received from ('127.0.0.1', 62559), seq=1
+[2026-06-11 19:55:10] [SYN-ACK] Sent to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [Handshake] Success
+[2026-06-11 19:55:10] Starting transmission: 30 packets, timeout=300.0ms
+[2026-06-11 19:55:10] [DATA] Sent seq=1 (bytes 1-43)
+[2026-06-11 19:55:10] [DATA] Received seq=1, expected=1
+[2026-06-11 19:55:10] [DATA] Sent seq=2 (bytes 44-120)
+[2026-06-11 19:55:10] [ACK] Sent ack=2 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [DATA] Sent seq=3 (bytes 121-192)
+[2026-06-11 19:55:10] [DROP] DATA seq=2 from ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [DATA] Sent seq=4 (bytes 193-236)
+[2026-06-11 19:55:10] [DATA] Received seq=3, expected=2
+[2026-06-11 19:55:10] [DATA] Sent seq=5 (bytes 237-309)
+[2026-06-11 19:55:10] [ACK] Sent ack=2 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [ACK] Received ack=2
+[2026-06-11 19:55:10] [DATA] Received seq=4, expected=2
+[2026-06-11 19:55:10] [CONFIRM] Packet 1 (bytes 1-43) confirmed
+[2026-06-11 19:55:10] [ACK] Sent ack=2 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [WINDOW] Base moved to 2
+[2026-06-11 19:55:10] [DROP] DATA seq=5 from ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [DATA] Sent seq=6 (bytes 310-367)
+[2026-06-11 19:55:10] [ACK] Sent ack=2 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [ACK] Received ack=2
+[2026-06-11 19:55:10] [ACK] Received ack=2
+[2026-06-11 19:55:10] [TIMEOUT] No response for 300.0ms, retransmitting base=2
+[2026-06-11 19:55:10] [DATA] Sent seq=2 (bytes 44-120)
+[2026-06-11 19:55:10] [DATA] Received seq=2, expected=2
+[2026-06-11 19:55:10] [DATA] Sent seq=3 (bytes 121-192)
+[2026-06-11 19:55:10] [ACK] Sent ack=3 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [DATA] Sent seq=4 (bytes 193-236)
+[2026-06-11 19:55:10] [DATA] Received seq=3, expected=3
+[2026-06-11 19:55:10] [ACK] Sent ack=4 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [DATA] Received seq=4, expected=4
+[2026-06-11 19:55:10] [DATA] Sent seq=6 (bytes 310-367)
+[2026-06-11 19:55:10] [ACK] Sent ack=5 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [ACK] Received ack=3
+[2026-06-11 19:55:10] [CONFIRM] Packet 2 (bytes 44-120) confirmed
+[2026-06-11 19:55:10] [WINDOW] Base moved to 3
+ected=5
+[2026-06-11 19:55:10] [ACK] Sent ack=6 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [ACK] Received ack=4
+[2026-06-11 19:55:10] [DROP] DATA seq=6 from ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [CONFIRM] Packet 3 (bytes 121-192) confirmed
+[2026-06-11 19:55:10] [WINDOW] Base moved to 4
+[2026-06-11 19:55:10] [ACK] Sent ack=6 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [DATA] Received seq=8, expected=6
+[2026-06-11 19:55:10] [ACK] Received ack=5
+[2026-06-11 19:55:10] [ACK] Sent ack=6 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [CONFIRM] Packet 4 (bytes 193-236) confirmed
+[2026-06-11 19:55:10] [WINDOW] Base moved to 5
+[2026-06-11 19:55:10] [DROP] DATA seq=9 from ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [ACK] Received ack=6
+[2026-06-11 19:55:10] [CONFIRM] Packet 5 (bytes 237-309) confirmed
+[2026-06-11 19:55:10] [WINDOW] Base moved to 6
+[2026-06-11 19:55:10] [DATA] Sent seq=10 (bytes 562-602)
+[2026-06-11 19:55:10] [DATA] Received seq=10, expected=6
+[2026-06-11 19:55:10] [ACK] Received ack=6
+[2026-06-11 19:55:10] [ACK] Sent ack=6 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [ACK] Received ack=6
+[2026-06-11 19:55:10] [TIMEOUT] No response for 300.0ms, retransmitting base=6
+[2026-06-11 19:55:10] [DATA] Received seq=6, expected=6
+[2026-06-11 19:55:10] [ACK] Sent ack=7 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [DATA] Sent seq=7 (bytes 368-425)
+[2026-06-11 19:55:10] [DATA] Received seq=7, expected=7
+[2026-06-11 19:55:10] [DATA] Sent seq=8 (bytes 426-498)
+[2026-06-11 19:55:10] [ACK] Sent ack=8 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [DATA] Sent seq=9 (bytes 499-561)
+[2026-06-11 19:55:10] [DROP] DATA seq=8 from ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [DATA] Received seq=9, expected=8
+[2026-06-11 19:55:10] [DATA] Sent seq=10 (bytes 562-602)
+[2026-06-11 19:55:10] [ACK] Sent ack=8 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [ACK] Received ack=7
+, expected=8
+[2026-06-11 19:55:10] [CONFIRM] Packet 6 (bytes 310-367) confirmed
+[2026-06-11 19:55:10] [WINDOW] Base moved to 7
+0.0.1', 62559)
+[2026-06-11 19:55:10] [DATA] Sent seq=11 (bytes 603-679)
+[2026-06-11 19:55:10] [DATA] Received seq=11, expected=8
+[2026-06-11 19:55:10] [ACK] Received ack=8
+[2026-06-11 19:55:10] [ACK] Sent ack=8 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [CONFIRM] Packet 7 (bytes 368-425) confirmed
+[2026-06-11 19:55:10] [WINDOW] Base moved to 8
+[2026-06-11 19:55:10] [DATA] Received seq=12, expected=8
+[2026-06-11 19:55:10] [ACK] Received ack=8
+[2026-06-11 19:55:10] [ACK] Sent ack=8 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:10] [ACK] Received ack=8
+[2026-06-11 19:55:10] [ACK] Received ack=8
+[2026-06-11 19:55:10] [ACK] Received ack=8
+[2026-06-11 19:55:11] [TIMEOUT] No response for 300.0ms, retransmitting base=8
+[2026-06-11 19:55:11] [DATA] Sent seq=8 (bytes 426-498)
+[2026-06-11 19:55:11] [DATA] Received seq=8, expected=8
+[2026-06-11 19:55:11] [DATA] Sent seq=9 (bytes 499-561)
+[2026-06-11 19:55:11] [ACK] Sent ack=9 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [DATA] Sent seq=10 (bytes 562-602)
+[2026-06-11 19:55:11] [DATA] Received seq=9, expected=9
+[2026-06-11 19:55:11] [DATA] Sent seq=11 (bytes 603-679)
+[2026-06-11 19:55:11] [ACK] Sent ack=10 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [DATA] Received seq=10, expected=10
+[2026-06-11 19:55:11] [DATA] Sent seq=12 (bytes 680-750)
+[2026-06-11 19:55:11] [ACK] Sent ack=11 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [CONFIRM] Packet 8 (bytes 426-498) confirmed
+[2026-06-11 19:55:11] [DATA] Received seq=11, expected=11
+[2026-06-11 19:55:11] [WINDOW] Base moved to 9
+[2026-06-11 19:55:11] [DATA] Sent seq=13 (bytes 751-820)
+2559)
+[2026-06-11 19:55:11] [DATA] Received seq=12, expected=12
+[2026-06-11 19:55:11] [ACK] Received ack=10
+[2026-06-11 19:55:11] [CONFIRM] Packet 9 (bytes 499-561) confirmed
+[2026-06-11 19:55:11] [ACK] Sent ack=13 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [WINDOW] Base moved to 10
+[2026-06-11 19:55:11] [DROP] DATA seq=13 from ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [DATA] Sent seq=14 (bytes 821-876)
+[2026-06-11 19:55:11] [DATA] Received seq=14, expected=13
+[2026-06-11 19:55:11] [ACK] Received ack=11
+[2026-06-11 19:55:11] [CONFIRM] Packet 10 (bytes 562-602) confirmed
+[2026-06-11 19:55:11] [ACK] Sent ack=13 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [WINDOW] Base moved to 11
+[2026-06-11 19:55:11] [DATA] Received seq=15, expected=13
+[2026-06-11 19:55:11] [ACK] Received ack=12
+[2026-06-11 19:55:11] [ACK] Sent ack=13 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [CONFIRM] Packet 11 (bytes 603-679) confirmed
+[2026-06-11 19:55:11] [WINDOW] Base moved to 12
+[2026-06-11 19:55:11] [DATA] Sent seq=16 (bytes 947-1007)
+[2026-06-11 19:55:11] [DROP] DATA seq=16 from ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [ACK] Received ack=13
+[2026-06-11 19:55:11] [CONFIRM] Packet 12 (bytes 680-750) confirmed
+[2026-06-11 19:55:11] [WINDOW] Base moved to 13
+[2026-06-11 19:55:11] [DATA] Sent seq=17 (bytes 1008-1065)
+[2026-06-11 19:55:11] [DATA] Received seq=17, expected=13
+[2026-06-11 19:55:11] [ACK] Received ack=13
+[2026-06-11 19:55:11] [ACK] Sent ack=13 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [ACK] Received ack=13
+[2026-06-11 19:55:11] [ACK] Received ack=13
+[2026-06-11 19:55:11] [TIMEOUT] No response for 300.0ms, retransmitting base=13
+[2026-06-11 19:55:11] [DATA] Sent seq=13 (bytes 751-820)
+[2026-06-11 19:55:11] [DATA] Received seq=13, expected=13
+[2026-06-11 19:55:11] [DATA] Sent seq=14 (bytes 821-876)
+[2026-06-11 19:55:11] [ACK] Sent ack=14 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [DATA] Received seq=14, expected=14
+[2026-06-11 19:55:11] [DATA] Sent seq=15 (bytes 877-946)
+[2026-06-11 19:55:11] [ACK] Sent ack=15 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [DATA] Sent seq=16 (bytes 947-1007)
+[2026-06-11 19:55:11] [DATA] Received seq=15, expected=15
+[2026-06-11 19:55:11] [DATA] Sent seq=17 (bytes 1008-1065)
+[2026-06-11 19:55:11] [ACK] Received ack=14
+[2026-06-11 19:55:11] [ACK] Sent ack=16 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [CONFIRM] Packet 13 (bytes 751-820) confirmed
+[2026-06-11 19:55:11] [WINDOW] Base moved to 14
+[2026-06-11 19:55:11] [DATA] Received seq=16, expected=16
+[2026-06-11 19:55:11] [DATA] Sent seq=18 (bytes 1066-1129)
+[2026-06-11 19:55:11] [ACK] Sent ack=17 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [ACK] Received ack=15
+[2026-06-11 19:55:11] [DATA] Received seq=17, expected=17
+[2026-06-11 19:55:11] [CONFIRM] Packet 14 (bytes 821-876) confirmed
+[2026-06-11 19:55:11] [ACK] Sent ack=18 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [WINDOW] Base moved to 15
+[2026-06-11 19:55:11] [DATA] Received seq=18, expected=18
+[2026-06-11 19:55:11] [ACK] Sent ack=19 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [DATA] Received seq=19, expected=19
+[2026-06-11 19:55:11] [CONFIRM] Packet 15 (bytes 877-946) confirmed
+[2026-06-11 19:55:11] [ACK] Sent ack=20 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [WINDOW] Base moved to 16
+[2026-06-11 19:55:11] [DATA] Sent seq=20 (bytes 1208-1261)
+[2026-06-11 19:55:11] [DATA] Received seq=20, expected=20
+[2026-06-11 19:55:11] [ACK] Received ack=17
+[2026-06-11 19:55:11] [ACK] Sent ack=21 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [CONFIRM] Packet 16 (bytes 947-1007) confirmed
+[2026-06-11 19:55:11] [WINDOW] Base moved to 17
+[2026-06-11 19:55:11] [DROP] DATA seq=21 from ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [ACK] Received ack=18
+[2026-06-11 19:55:11] [CONFIRM] Packet 17 (bytes 1008-1065) confirmed
+[2026-06-11 19:55:11] [WINDOW] Base moved to 18
+[2026-06-11 19:55:11] [DATA] Sent seq=22 (bytes 1331-1400)
+[2026-06-11 19:55:11] [ACK] Received ack=19
+[2026-06-11 19:55:11] [ACK] Sent ack=21 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [CONFIRM] Packet 18 (bytes 1066-1129) confirmed
+[2026-06-11 19:55:11] [WINDOW] Base moved to 19
+[2026-06-11 19:55:11] [DATA] Sent seq=23 (bytes 1401-1468)
+[2026-06-11 19:55:11] [DATA] Received seq=23, expected=21
+[2026-06-11 19:55:11] [ACK] Received ack=20
+[2026-06-11 19:55:11] [ACK] Sent ack=21 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [CONFIRM] Packet 19 (bytes 1130-1207) confirmed
+[2026-06-11 19:55:11] [WINDOW] Base moved to 20
+[2026-06-11 19:55:11] [DATA] Sent seq=24 (bytes 1469-1516)
+[2026-06-11 19:55:11] [DROP] DATA seq=24 from ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [ACK] Received ack=21
+[2026-06-11 19:55:11] [CONFIRM] Packet 20 (bytes 1208-1261) confirmed
+[2026-06-11 19:55:11] [WINDOW] Base moved to 21
+[2026-06-11 19:55:11] [DATA] Received seq=25, expected=21
+
+[2026-06-11 19:55:11] [ACK] Received ack=21
+[2026-06-11 19:55:11] [ACK] Sent ack=21 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [ACK] Received ack=21
+[2026-06-11 19:55:11] [ACK] Received ack=21
+[2026-06-11 19:55:11] [TIMEOUT] No response for 300.0ms, retransmitting base=21
+[2026-06-11 19:55:11] [DATA] Sent seq=21 (bytes 1262-1330)
+[2026-06-11 19:55:11] [DROP] DATA seq=21 from ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [DATA] Received seq=22, expected=21
+
+[2026-06-11 19:55:11] [DATA] Sent seq=23 (bytes 1401-1468)
+[2026-06-11 19:55:11] [ACK] Sent ack=21 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [DATA] Received seq=23, expected=21
+[2026-06-11 19:55:11] [DATA] Sent seq=24 (bytes 1469-1516)
+[2026-06-11 19:55:11] [DATA] Sent seq=25 (bytes 1517-1560)
+[2026-06-11 19:55:11] [ACK] Sent ack=21 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [ACK] Received ack=21
+[2026-06-11 19:55:11] [DATA] Received seq=24, expected=21
+[2026-06-11 19:55:11] [ACK] Received ack=21
+[2026-06-11 19:55:11] [ACK] Sent ack=21 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [DATA] Received seq=25, expected=21
+[2026-06-11 19:55:11] [ACK] Sent ack=21 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:11] [ACK] Received ack=21
+[2026-06-11 19:55:12] [TIMEOUT] No response for 300.0ms, retransmitting base=21
+[2026-06-11 19:55:12] [DATA] Sent seq=21 (bytes 1262-1330)
+[2026-06-11 19:55:12] [DATA] Received seq=21, expected=21
+[2026-06-11 19:55:12] [DATA] Sent seq=22 (bytes 1331-1400)
+[2026-06-11 19:55:12] [ACK] Sent ack=22 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:12] [DATA] Sent seq=23 (bytes 1401-1468)
+[2026-06-11 19:55:12] [DATA] Received seq=22, expected=22
+[2026-06-11 19:55:12] [DATA] Sent seq=24 (bytes 1469-1516)
+[2026-06-11 19:55:12] [ACK] Sent ack=23 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:12] [DATA] Received seq=23, expected=23
+
+[2026-06-11 19:55:12] [ACK] Received ack=22
+[2026-06-11 19:55:12] [ACK] Sent ack=24 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:12] [DATA] Received seq=24, expected=24
+ confirmed
+[2026-06-11 19:55:12] [WINDOW] Base moved to 22
+[2026-06-11 19:55:12] [ACK] Sent ack=25 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:12] [DATA] Sent seq=26 (bytes 1561-1621)
+[2026-06-11 19:55:12] [ACK] Received ack=23
+[2026-06-11 19:55:12] [ACK] Sent ack=26 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:12] [CONFIRM] Packet 22 (bytes 1331-1400) confirmed
+[2026-06-11 19:55:12] [WINDOW] Base moved to 23
+[2026-06-11 19:55:12] [ACK] Sent ack=27 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:12] [DATA] Sent seq=27 (bytes 1622-1679)
+[2026-06-11 19:55:12] [DATA] Received seq=27, expected=27
+[2026-06-11 19:55:12] [ACK] Received ack=24
+[2026-06-11 19:55:12] [ACK] Sent ack=28 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:12] [CONFIRM] Packet 23 (bytes 1401-1468) confirmed
+[2026-06-11 19:55:12] [WINDOW] Base moved to 24
+[2026-06-11 19:55:12] [DATA] Sent seq=28 (bytes 1680-1757)
+[2026-06-11 19:55:12] [DATA] Received seq=28, expected=28
+[2026-06-11 19:55:12] [ACK] Received ack=25
+[2026-06-11 19:55:12] [ACK] Sent ack=29 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:12] [CONFIRM] Packet 24 (bytes 1469-1516) confirmed
+[2026-06-11 19:55:12] [WINDOW] Base moved to 25
+[2026-06-11 19:55:12] [DATA] Sent seq=29 (bytes 1758-1802)
+[2026-06-11 19:55:12] [DROP] DATA seq=29 from ('127.0.0.1', 62559)
+[2026-06-11 19:55:12] [ACK] Received ack=26
+[2026-06-11 19:55:12] [CONFIRM] Packet 25 (bytes 1517-1560) confirmed
+[2026-06-11 19:55:12] [WINDOW] Base moved to 26
+[2026-06-11 19:55:12] [DATA] Sent seq=30 (bytes 1803-1879)
+[2026-06-11 19:55:12] [DATA] Received seq=30, expected=29
+[2026-06-11 19:55:12] [ACK] Received ack=27
+[2026-06-11 19:55:12] [ACK] Sent ack=29 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:12] [CONFIRM] Packet 26 (bytes 1561-1621) confirmed
+[2026-06-11 19:55:12] [WINDOW] Base moved to 27
+[2026-06-11 19:55:12] [ACK] Received ack=28
+[2026-06-11 19:55:12] [CONFIRM] Packet 27 (bytes 1622-1679) confirmed
+[2026-06-11 19:55:12] [WINDOW] Base moved to 28
+[2026-06-11 19:55:12] [ACK] Received ack=29
+[2026-06-11 19:55:12] [CONFIRM] Packet 28 (bytes 1680-1757) confirmed
+[2026-06-11 19:55:12] [WINDOW] Base moved to 29
+[2026-06-11 19:55:12] [ACK] Received ack=29
+[2026-06-11 19:55:12] [TIMEOUT] No response for 300.0ms, retransmitting base=29
+[2026-06-11 19:55:12] [DATA] Received seq=29, expected=29
+
+[2026-06-11 19:55:12] [ACK] Sent ack=30 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:12] [ACK] Received ack=30
+ expected=30
+[2026-06-11 19:55:12] [CONFIRM] Packet 29 (bytes 1758-1802) confirmed
+[2026-06-11 19:55:12] [ACK] Sent ack=31 to ('127.0.0.1', 62559)
+[2026-06-11 19:55:12] [WINDOW] Base moved to 30
+[2026-06-11 19:55:12] [ACK] Received ack=31
+[2026-06-11 19:55:12] [CONFIRM] Packet 30 (bytes 1803-1879) confirmed
+[2026-06-11 19:55:12] [WINDOW] Base moved to 31
+[2026-06-11 19:55:12] Transmission complete: sent=62, retrans=7
+[2026-06-11 19:55:12] [FIN] Sent
+[2026-06-11 19:55:12] [FIN] Received from ('127.0.0.1', 62559)
+[2026-06-11 19:55:12] [FIN-ACK] Received
+127.0.0.1', 62559)
+[2026-06-11 19:55:12] Connection closed
+ion closed
+[2026-06-11 19:55:12] ==================================================
+[2026-06-11 19:55:12] Statistics
+[2026-06-11 19:55:12] ==================================================
+[2026-06-11 19:55:12] Total sent packets: 62
+[2026-06-11 19:55:12] Retransmissions: 7
+[2026-06-11 19:55:12] Confirmed packets: 30/30
+[2026-06-11 19:55:12] Packet loss rate: 51.61%
+[2026-06-11 19:55:12] ==================================================
+[2026-06-11 19:55:12] Client closed

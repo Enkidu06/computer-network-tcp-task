@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+UDP Reliable Server - Task2
+学号：241002510  姓名：刘新晨
+"""
+
 import socket
 import random
 import time
 import struct
+import logging
 
+# ==================== 配置 ====================
 PORT = 8890
-LOSS_RATE = 20  # 只对DATA包生效
+LOSS_RATE = 20  # 只对DATA包丢包
 
+# 协议常量
 MAGIC = 0x06
-STUDENT_ID = 21490
+STUDENT_ID = 21490  # 2510 XOR 0x5A3C
 SYN = 1
 SYN_ACK = 2
 DATA = 3
@@ -16,12 +25,25 @@ ACK = 4
 FIN = 5
 WINDOW = 400
 
+# ==================== 日志配置 ====================
+logging.basicConfig(
+    level=logging.INFO,
+    format='[%(asctime)s] %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S',
+    handlers=[
+        logging.FileHandler('run_log.txt', encoding='utf-8'),
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger(__name__)
+
 
 def get_timestamp():
     return int((time.time() * 1000) % 4294967296)
 
 
 def pack_header(typ, seq, win, ts, dlen, ack):
+    """打包18字节协议首部"""
     return struct.pack('!BBBB H H H I H H',
         MAGIC, typ, seq, 0,
         STUDENT_ID, win, 0, ts,
@@ -29,6 +51,7 @@ def pack_header(typ, seq, win, ts, dlen, ack):
 
 
 def unpack_header(data):
+    """解包18字节协议首部"""
     if len(data) < 18:
         return None
     h = struct.unpack('!BBBB H H H I H H', data[:18])
@@ -38,58 +61,70 @@ def unpack_header(data):
     }
 
 
-sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-sock.bind(('0.0.0.0', PORT))
-print(f"Server on {PORT}, Data Loss={LOSS_RATE}%")
-print(f"StudentID: {STUDENT_ID}\n")
+def main():
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    sock.bind(('0.0.0.0', PORT))
+    logger.info(f"UDP Server started on port {PORT}")
+    logger.info(f"StudentID: {STUDENT_ID}, Data Loss Rate: {LOSS_RATE}%")
+    
+    expected = 1
+    
+    while True:
+        try:
+            data, addr = sock.recvfrom(2048)
+            
+            if len(data) < 18:
+                logger.warning(f"Packet too short: {len(data)}B from {addr}")
+                continue
+            
+            h = unpack_header(data)
+            if not h or h['magic'] != MAGIC:
+                logger.warning(f"Invalid packet from {addr}")
+                continue
+            
+            # 验证StudentID
+            sid_check = h['student_id'] ^ 0x5A3C
+            if not (0 <= sid_check <= 9999):
+                logger.warning(f"Bad StudentID: {h['student_id']} from {addr}")
+                continue
+            
+            msg_type = h['type']
+            seq = h['seq']
+            
+            # 只对DATA包丢包
+            if msg_type == DATA and random.randint(1, 100) <= LOSS_RATE:
+                logger.info(f"[DROP] DATA seq={seq} from {addr}")
+                continue
+            
+            if msg_type == SYN:
+                logger.info(f"[SYN] Received from {addr}, seq={seq}")
+                resp = pack_header(SYN_ACK, 0, WINDOW, get_timestamp(), 0, 0)
+                sock.sendto(resp, addr)
+                logger.info(f"[SYN-ACK] Sent to {addr}")
+                
+            elif msg_type == DATA:
+                logger.info(f"[DATA] Received seq={seq}, expected={expected}")
+                if seq == expected:
+                    expected += 1
+                resp = pack_header(ACK, 0, WINDOW, get_timestamp(), 0, expected)
+                sock.sendto(resp, addr)
+                logger.info(f"[ACK] Sent ack={expected} to {addr}")
+                
+            elif msg_type == FIN:
+                logger.info(f"[FIN] Received from {addr}")
+                resp = pack_header(FIN, 0, 0, get_timestamp(), 0, 0)
+                sock.sendto(resp, addr)
+                logger.info(f"[FIN-ACK] Sent to {addr}")
+                logger.info("Connection closed")
+                
+        except KeyboardInterrupt:
+            logger.info("Server stopped by user")
+            break
+        except Exception as e:
+            logger.error(f"Error: {e}")
+    
+    sock.close()
 
-expected = 1
 
-while True:
-    data, addr = sock.recvfrom(2048)
-
-    if len(data) < 18:
-        print(f"Too short: {len(data)}B")
-        continue
-
-    h = unpack_header(data)
-    if not h:
-        print("Unpack failed")
-        continue
-
-    if h['magic'] != MAGIC:
-        print(f"Bad magic: {h['magic']}")
-        continue
-
-    sid_check = h['student_id'] ^ 0x5A3C
-    if not (0 <= sid_check <= 9999):
-        print(f"Bad StudentID: {h['student_id']} -> {sid_check}")
-        continue
-
-    msg_type = h['type']
-    seq = h['seq']
-
-    # 只对DATA包丢包，SYN和FIN不丢
-    if msg_type == DATA and random.randint(1, 100) <= LOSS_RATE:
-        print(f"DROP DATA seq={seq}")
-        continue
-
-    if msg_type == SYN:
-        print(f"SYN from {addr}, seq={seq}")
-        resp = pack_header(SYN_ACK, 0, WINDOW, get_timestamp(), 0, 0)
-        sock.sendto(resp, addr)
-        print(f"SYN-ACK sent")
-
-    elif msg_type == DATA:
-        print(f"DATA seq={seq}, expected={expected}")
-        if seq == expected:
-            expected += 1
-        resp = pack_header(ACK, 0, WINDOW, get_timestamp(), 0, expected)
-        sock.sendto(resp, addr)
-        print(f"ACK {expected}")
-
-    elif msg_type == FIN:
-        print(f"FIN from {addr}")
-        resp = pack_header(FIN, 0, 0, get_timestamp(), 0, 0)
-        sock.sendto(resp, addr)
-        print("FIN-ACK sent")
+if __name__ == '__main__':
+    main()
