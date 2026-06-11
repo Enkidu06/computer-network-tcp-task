@@ -1,0 +1,25 @@
+[2026-06-11 15:31:27] UDP Server started on 0.0.0.0:8889
+[2026-06-11 15:31:27] StudentID: 21490, Loss Rate: 20%
+[2026-06-11 15:31:47] Generated 30 data segments
+[2026-06-11 15:35:48] Generated 30 data segments
+[2026-06-11 15:35:48] [SYN] Sent seq=1
+[2026-06-11 15:35:48] Invalid packet from ('127.0.0.1', 64966)
+[2026-06-11 15:35:48] [Handshake] Timeout!
+[2026-06-11 15:39:36] UDP Server started on 0.0.0.0:8889
+[2026-06-11 15:39:36] StudentID: 21490, Loss Rate: 20%
+[2026-06-11 15:39:54] Generated 30 data segments
+[2026-06-11 15:39:54] [SYN] Sent seq=1
+[2026-06-11 15:39:54] Invalid packet from ('127.0.0.1', 62632)
+[2026-06-11 15:39:54] [Handshake] Timeout!
+[2026-06-11 15:43:05] Server started on 0.0.0.0:8889
+[2026-06-11 15:49:34] UDP Server started on 0.0.0.0:8890
+[2026-06-11 15:49:34] StudentID: 21490, Loss Rate: 20%
+[2026-06-11 15:49:44] Generated 30 segments
+[2026-06-11 15:49:44] [SYN] sent
+[2026-06-11 15:49:44] Invalid packet from ('127.0.0.1', 60255)
+[2026-06-11 15:49:45] Handshake timeout
+[2026-06-11 15:52:43] Server started on 0.0.0.0:8890
+[2026-06-11 15:52:56] Generated 30 segments
+[2026-06-11 15:52:56] [SYN] sent
+[2026-06-11 15:52:56] Packet too short from ('127.0.0.1', 57755)
+[2026-06-11 15:52:57] Handshake timeout

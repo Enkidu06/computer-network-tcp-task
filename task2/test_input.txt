@@ -1,0 +1,5 @@
+Hello Ciel! This is a test message from Enki.
+UDP reliable transmission is working.
+We are simulating TCP-like behavior over UDP.
+This includes connection establishment, reliable data transfer, and connection teardown.
+The protocol uses custom headers with Magic=0x06 and StudentID verification.
