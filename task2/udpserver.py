@@ -10,6 +10,7 @@ import random
 import time
 import struct
 import logging
+from datetime import datetime
 
 # ==================== 配置 ====================
 PORT = 8890
@@ -42,12 +43,27 @@ def get_timestamp():
     return int((time.time() * 1000) % 4294967296)
 
 
+def get_server_time():
+    """获取服务器当前时间戳（秒）"""
+    return int(time.time())
+
+
 def pack_header(typ, seq, win, ts, dlen, ack):
     """打包18字节协议首部"""
     return struct.pack('!BBBB H H H I H H',
         MAGIC, typ, seq, 0,
         STUDENT_ID, win, 0, ts,
         dlen, ack)
+
+
+def pack_ack_with_time(typ, seq, win, ts, dlen, ack, server_time):
+    """打包带服务器时间的ACK报文（22字节）"""
+    header = struct.pack('!BBBB H H H I H H',
+        MAGIC, typ, seq, 0,
+        STUDENT_ID, win, 0, ts,
+        dlen, ack)
+    header += struct.pack('!I', server_time)
+    return header
 
 
 def unpack_header(data):
@@ -106,9 +122,12 @@ def main():
                 logger.info(f"[DATA] Received seq={seq}, expected={expected}")
                 if seq == expected:
                     expected += 1
-                resp = pack_header(ACK, 0, WINDOW, get_timestamp(), 0, expected)
+                # 发送带服务器时间的ACK
+                server_time = get_server_time()
+                resp = pack_ack_with_time(ACK, 0, WINDOW, get_timestamp(), 0, expected, server_time)
                 sock.sendto(resp, addr)
-                logger.info(f"[ACK] Sent ack={expected} to {addr}")
+                server_time_str = datetime.fromtimestamp(server_time).strftime('%H:%M:%S')
+                logger.info(f"[ACK] Sent ack={expected}, server_time={server_time_str} to {addr}")
                 
             elif msg_type == FIN:
                 logger.info(f"[FIN] Received from {addr}")

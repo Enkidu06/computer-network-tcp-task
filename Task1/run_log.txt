@@ -1,29 +1,26 @@
-[2026-06-11 20:03:38] Server started on 0.0.0.0:8888
-[2026-06-11 20:03:49] Total file size: 206 bytes
-[2026-06-11 20:03:49] Lmin=50, Lmax=100, seed=42
-[2026-06-11 20:03:49] Split into 3 blocks: [90, 57, 59]
-[2026-06-11 20:03:49] Connected to 127.0.0.1:8888
-[2026-06-11 20:03:49] New connection from ('127.0.0.1', 49797)
-[2026-06-11 20:03:49] SEND [Initialization] N=3
-[2026-06-11 20:03:49] RECV [Initialization] N=3
-[2026-06-11 20:03:49] Client ('127.0.0.1', 49797) requests 3 blocks to reverse
-[2026-06-11 20:03:49] RECV [Agree]
-[2026-06-11 20:03:49] Sent AGREE to ('127.0.0.1', 49797)
-[2026-06-11 20:03:49] SEND [reverseRequest] length=90
-[2026-06-11 20:03:49] RECV [reverseRequest] length=90
-[2026-06-11 20:03:49] Block 1: 'Hello world this is a test file for TCP socket programming.
-It should contain multiple li' -> 'il elpitlum niatnoc dluohs tI
-.gnimmargorp tekcos PCT rof elif tset a si siht dlrow olleH'
-[2026-06-11 20:03:49] RECV [reverseAnswer] length=90
-[2026-06-11 20:03:49] RECV [reverseRequest] length=57
-[2026-06-11 20:03:49] Block 2: 'nes and different words.
-We will reverse this text block' -> 'kcolb txet siht esrever lliw eW
-.sdrow tnereffid dna sen'
-[2026-06-11 20:03:49] SEND [reverseAnswer] length=57
-[2026-06-11 20:03:49] RECV [reverseRequest] length=59
-[2026-06-11 20:03:49] Block 3: ' by block.
-This is the third line to make the file larger.' -> '.regral elif eht ekam ot enil driht eht si sihT
-.kcolb yb '
-[2026-06-11 20:03:49] RECV [reverseAnswer] length=59
-[2026-06-11 20:03:49] Client ('127.0.0.1', 49797) completed
-[2026-06-11 20:03:49] Complete! Output saved to reversed_output.txt
+[2026-06-12 19:09:07] Total file size: 206 bytes
+[2026-06-12 19:09:07] Lmin=50, Lmax=100, seed=42
+[2026-06-12 19:09:07] Split into 3 blocks: [90, 57, 59]
+[2026-06-12 19:09:07] Connected to 192.168.126.129:8888
+[2026-06-12 19:09:07] SEND [Initialization] N=3
+[2026-06-12 19:09:07] RECV [Agree]
+[2026-06-12 19:09:07] SEND [reverseRequest] length=90
+[2026-06-12 19:09:07] RECV [reverseAnswer] length=90
+[2026-06-12 19:09:07] SEND [reverseRequest] length=57
+[2026-06-12 19:09:07] RECV [reverseAnswer] length=57
+[2026-06-12 19:09:07] SEND [reverseRequest] length=59
+[2026-06-12 19:09:07] RECV [reverseAnswer] length=59
+[2026-06-12 19:09:07] Complete! Output saved to reversed_output.txt
+[2026-06-12 19:11:37] Total file size: 206 bytes
+[2026-06-12 19:11:37] Lmin=50, Lmax=100, seed=42
+[2026-06-12 19:11:37] Split into 3 blocks: [90, 57, 59]
+[2026-06-12 19:11:37] Connected to 192.168.126.129:8888
+[2026-06-12 19:11:37] SEND [Initialization] N=3
+[2026-06-12 19:11:37] RECV [Agree]
+[2026-06-12 19:11:37] SEND [reverseRequest] length=90
+[2026-06-12 19:11:37] RECV [reverseAnswer] length=90
+[2026-06-12 19:11:37] SEND [reverseRequest] length=57
+[2026-06-12 19:11:37] RECV [reverseAnswer] length=57
+[2026-06-12 19:11:37] SEND [reverseRequest] length=59
+[2026-06-12 19:11:37] RECV [reverseAnswer] length=59
+[2026-06-12 19:11:37] Complete! Output saved to reversed_output.txt
